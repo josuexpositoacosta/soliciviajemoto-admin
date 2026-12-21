@@ -1,0 +1,45 @@
+/*
+ * Colores de SoliciViajeMoto Admin. Mismo naranja semilla (#F57C00) que la app Flutter,
+ * para que las dos apps se reconozcan como de la misma familia.
+ * Docs: https://ionicframework.com/docs/theming/basics
+ */
+
+:root {
+  /* Marca */
+  --ion-color-primary: #e06f00;
+  --ion-color-primary-rgb: 224, 111, 0;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #c56200;
+  --ion-color-primary-tint: #e37d1a;
+
+  --ion-color-secondary: #8d5a2b;
+  --ion-color-secondary-rgb: 141, 90, 43;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #7c4f26;
+  --ion-color-secondary-tint: #986b40;
+
+  /* Tokens propios */
+  --app-ink: #1f1b16;            /* fondo del menú lateral */
+  --app-ink-hover: #332d26;
+  --app-ink-text: rgba(255, 255, 255, 0.82);
+  --app-border: rgba(0, 0, 0, 0.1);
+  --app-radius: 14px;
+  --app-radius-sm: 10px;
+  --app-rail: 76px;              /* menú plegado (solo iconos) */
+  --app-rail-abierto: 260px;     /* menú abierto en escritorio */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-color-primary: #ffb77a;
+    --ion-color-primary-rgb: 255, 183, 122;
+    --ion-color-primary-contrast: #4c2700;
+    --ion-color-primary-contrast-rgb: 76, 39, 0;
+    --ion-color-primary-shade: #e0a16b;
+    --ion-color-primary-tint: #ffbe87;
+
+    --app-border: rgba(255, 255, 255, 0.12);
+  }
+}

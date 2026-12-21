@@ -1,0 +1,52 @@
+{
+  "name": "soliciviajemoto-admin",
+  "version": "0.1.0",
+  "author": "Josué Expósito Acosta",
+  "homepage": "https://github.com/josuexpositoacosta/soliciviajemoto-admin",
+  "description": "Administración de SoliciViajeMoto: licencias y supervisión de uso (Ionic + Angular)",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test",
+    "test:ci": "ng test --watch=false",
+    "lint": "ng lint",
+    "doctor": "npm run lint && npm run test:ci",
+    "android": "ng build && cap sync android"
+  },
+  "dependencies": {
+    "@angular/animations": "^22.3.0",
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/platform-browser-dynamic": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/status-bar": "^8.0.0",
+    "@ionic/angular": "^8.8.21",
+    "ionicons": "^7.0.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "@angular/language-service": "^22.3.0",
+    "@capacitor/cli": "^8.7.1",
+    "@ionic/angular-toolkit": "^11.0.1",
+    "angular-eslint": "^22.8.0",
+    "eslint": "^9.39.5",
+    "jsdom": "^31.0.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^4.1.12"
+  }
+}

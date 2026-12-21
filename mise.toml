@@ -1,0 +1,4 @@
+# Herramientas de este proyecto (https://mise.jdx.dev).
+# Capacitor 8 necesita Java 21 para compilar el APK de Android.
+[tools]
+java = "temurin-21"
