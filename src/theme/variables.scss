@@ -1,45 +1,74 @@
 /*
- * Colores de SoliciViajeMoto Admin. Mismo naranja semilla (#F57C00) que la app Flutter,
- * para que las dos apps se reconozcan como de la misma familia.
+ * Colores de SoliciViajeMoto Admin: los mismos que la app de viajes (Flutter, lib/core/theme/tema.dart),
+ * adaptados del diseño «Botea» (taxis y motores): amarillo de taxi, turquesa de acento, verde de «activo»,
+ * fondo casi negro en oscuro. Claro u oscuro según el sistema.
  * Docs: https://ionicframework.com/docs/theming/basics
  */
 
 :root {
   /* Marca */
-  --ion-color-primary: #e06f00;
-  --ion-color-primary-rgb: 224, 111, 0;
-  --ion-color-primary-contrast: #ffffff;
-  --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #c56200;
-  --ion-color-primary-tint: #e37d1a;
+  --ion-color-primary: #f5b700;
+  --ion-color-primary-rgb: 245, 183, 0;
+  --ion-color-primary-contrast: #16181c;
+  --ion-color-primary-contrast-rgb: 22, 24, 28;
+  --ion-color-primary-shade: #d8a100;
+  --ion-color-primary-tint: #f6be1a;
 
-  --ion-color-secondary: #8d5a2b;
-  --ion-color-secondary-rgb: 141, 90, 43;
-  --ion-color-secondary-contrast: #ffffff;
-  --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade: #7c4f26;
-  --ion-color-secondary-tint: #986b40;
+  --ion-color-secondary: #2dd4bf;
+  --ion-color-secondary-rgb: 45, 212, 191;
+  --ion-color-secondary-contrast: #16181c;
+  --ion-color-secondary-contrast-rgb: 22, 24, 28;
+  --ion-color-secondary-shade: #28bba8;
+  --ion-color-secondary-tint: #42d8c5;
+
+  --ion-color-success: #22c55e;
+  --ion-color-success-rgb: 34, 197, 94;
+  --ion-color-success-contrast: #16181c;
+  --ion-color-success-contrast-rgb: 22, 24, 28;
+  --ion-color-success-shade: #1ead53;
+  --ion-color-success-tint: #38cb6e;
+
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #d23c3c;
+  --ion-color-danger-tint: #f15757;
+
+  /* Superficies (claro) */
+  --ion-background-color: #f7f7f8;
+  --ion-background-color-rgb: 247, 247, 248;
+  --ion-text-color: #16181c;
+  --ion-text-color-rgb: 22, 24, 28;
+  --ion-card-background: #ffffff;
+  --ion-toolbar-background: #f7f7f8;
+  --ion-color-medium: #5b6270;
+  --ion-color-medium-rgb: 91, 98, 112;
 
   /* Tokens propios */
-  --app-ink: #1f1b16;            /* fondo del menú lateral */
-  --app-ink-hover: #332d26;
-  --app-ink-text: rgba(255, 255, 255, 0.82);
-  --app-border: rgba(0, 0, 0, 0.1);
-  --app-radius: 14px;
-  --app-radius-sm: 10px;
+  --app-ink: #0e0f11;            /* fondo del menú lateral (siempre oscuro) */
+  --app-ink-hover: #22252a;
+  --app-ink-text: #9ca3af;
+  --app-border: #e3e5e8;
+  --app-radius: 16px;            /* tarjetas */
+  --app-radius-sm: 12px;
+  --app-radius-control: 12px;    /* botones y campos */
   --app-rail: 76px;              /* menú plegado (solo iconos) */
   --app-rail-abierto: 260px;     /* menú abierto en escritorio */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --ion-color-primary: #ffb77a;
-    --ion-color-primary-rgb: 255, 183, 122;
-    --ion-color-primary-contrast: #4c2700;
-    --ion-color-primary-contrast-rgb: 76, 39, 0;
-    --ion-color-primary-shade: #e0a16b;
-    --ion-color-primary-tint: #ffbe87;
+    --ion-background-color: #0e0f11;
+    --ion-background-color-rgb: 14, 15, 17;
+    --ion-text-color: #e5e7eb;
+    --ion-text-color-rgb: 229, 231, 235;
+    --ion-card-background: #17191c;
+    --ion-item-background: #17191c;
+    --ion-toolbar-background: #0e0f11;
+    --ion-color-medium: #9ca3af;
+    --ion-color-medium-rgb: 156, 163, 175;
 
-    --app-border: rgba(255, 255, 255, 0.12);
+    --app-border: #2a2e34;
   }
 }

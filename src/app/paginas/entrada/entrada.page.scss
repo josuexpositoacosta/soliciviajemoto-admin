@@ -1,0 +1,117 @@
+/* Pantalla de entrada: misma composición que la de la app de viajes (logo con borde amarillo,
+   título amarillo, tarjeta de ventajas y botón amarillo). Ancho máximo cómodo en tablet y escritorio. */
+
+.entrada {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: calc(32px + var(--ion-safe-area-top, 0px)) 24px calc(32px + var(--ion-safe-area-bottom, 0px));
+  text-align: center;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 20px;
+  border: 3px solid var(--ion-color-primary);
+  border-radius: 50%;
+  background: var(--ion-card-background);
+  color: var(--ion-color-primary);
+  font-size: 52px;
+}
+
+h1 {
+  margin: 0;
+  color: var(--ion-color-primary);
+  font-size: 1.9rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.subtitulo {
+  margin: 6px 0 28px;
+  color: var(--ion-color-medium);
+}
+
+.ventajas {
+  margin: 0 0 28px;
+  padding: 8px 16px;
+  list-style: none;
+  text-align: start;
+}
+
+.ventajas li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.ventajas ion-icon {
+  flex-shrink: 0;
+  font-size: 22px;
+}
+
+.boton {
+  --border-radius: var(--app-radius-control);
+  min-height: 52px;
+  font-weight: 700;
+  text-transform: none;
+  white-space: normal;
+}
+
+.g {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: var(--ion-color-primary-contrast);
+  color: var(--ion-color-primary);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.nota {
+  margin: 16px 0 0;
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
+
+.aviso {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  text-align: start;
+}
+
+.aviso ion-icon {
+  flex-shrink: 0;
+  color: var(--ion-color-danger);
+  font-size: 24px;
+}
+
+.aviso p {
+  margin: 4px 0 0;
+  color: var(--ion-color-medium);
+}
+
+/* El correo no tiene espacios: que pueda partirse en pantallas estrechas o con letra grande. */
+.correo {
+  display: block;
+  color: var(--ion-text-color);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  margin: 16px 0 0;
+  color: var(--ion-color-danger);
+  overflow-wrap: anywhere;
+}

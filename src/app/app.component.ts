@@ -1,11 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
   card, cardOutline, chevronBack, chevronForward, key, keyOutline, list, listOutline, map, mapOutline,
-  menu, people, peopleOutline, pulse, pulseOutline, speedometer, speedometerOutline, constructOutline,
+  logOutOutline, menu, people, peopleOutline, pulse, pulseOutline, speedometer, speedometerOutline, constructOutline,
 } from 'ionicons/icons';
+import { AuthService, iniciales } from './core/auth/auth.service';
 import { PANTALLAS } from './core/navegacion/navegacion';
 
 /** Dónde se recuerda si el menú quedó plegado (preferencia de este navegador). */
@@ -23,6 +24,7 @@ function leerPlegado(): boolean {
  * Esqueleto de la app: menú lateral adaptable.
  * Escritorio (≥ 992 px): barra fija que se puede plegar a solo iconos.
  * Móvil y tablet: cajón que se abre con el botón ☰ de cada página.
+ * Sin sesión de administrador el menú se desactiva y solo se ve la pantalla de entrada.
  */
 @Component({
   selector: 'app-root',
@@ -32,7 +34,10 @@ function leerPlegado(): boolean {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppComponent {
+  readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
   readonly pantallas = PANTALLAS;
+  readonly iniciales = computed(() => iniciales(this.auth.usuario()?.nombre ?? ''));
 
   readonly plegado = signal(leerPlegado());
   /** true cuando el split-pane muestra el menú fijo (pantallas anchas). */
@@ -43,7 +48,7 @@ export class AppComponent {
   constructor() {
     addIcons({
       card, cardOutline, chevronBack, chevronForward, key, keyOutline, list, listOutline, map, mapOutline,
-      menu, people, peopleOutline, pulse, pulseOutline, speedometer, speedometerOutline, constructOutline,
+      logOutOutline, menu, people, peopleOutline, pulse, pulseOutline, speedometer, speedometerOutline, constructOutline,
     });
   }
 
@@ -55,5 +60,10 @@ export class AppComponent {
     } catch {
       // Sin almacenamiento (modo privado): la preferencia dura hasta recargar.
     }
+  }
+
+  async salir(): Promise<void> {
+    await this.auth.salir();
+    await this.router.navigateByUrl('/entrada', { replaceUrl: true });
   }
 }

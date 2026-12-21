@@ -36,11 +36,14 @@ h1, h2, h3 {
   max-width: 1200px;
   margin: 0 auto;
   padding: 16px;
+  /* Que lo último no quede bajo los botones de navegación de Android (la app dibuja de borde a borde). */
+  padding-bottom: calc(16px + var(--ion-safe-area-bottom, 0px));
 }
 
 @media (min-width: 768px) {
   .page-container {
     padding: 24px 32px;
+    padding-bottom: calc(24px + var(--ion-safe-area-bottom, 0px));
   }
 }
 
