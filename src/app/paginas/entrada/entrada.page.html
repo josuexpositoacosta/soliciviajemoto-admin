@@ -1,0 +1,44 @@
+<ion-content>
+  <main class="entrada">
+    <div class="logo" aria-hidden="true">
+      <ion-icon name="shield-checkmark"></ion-icon>
+    </div>
+    <h1>SoliciViajeMoto</h1>
+    <p class="subtitulo">Administración</p>
+
+    @if (auth.usuario(); as u) {
+      @if (!u.esAdmin) {
+        <section class="tarjeta aviso" role="alert">
+          <ion-icon name="lock-closed" aria-hidden="true"></ion-icon>
+          <div>
+            <strong>No tienes permiso</strong>
+            <p>Esta cuenta no es de administrador:<span class="correo">{{ u.email }}</span></p>
+          </div>
+        </section>
+        <ion-button class="boton" expand="block" fill="outline" (click)="usarOtraCuenta()">
+          Usar otra cuenta
+        </ion-button>
+      }
+    } @else {
+      <ul class="tarjeta ventajas">
+        <li><ion-icon name="pulse-outline" color="secondary" aria-hidden="true"></ion-icon>Quién usa la app y quién no</li>
+        <li><ion-icon name="key-outline" color="primary" aria-hidden="true"></ion-icon>Licencias y suscripciones</li>
+        <li><ion-icon name="map-outline" color="success" aria-hidden="true"></ion-icon>Mapa en vivo por ciudad</li>
+      </ul>
+      <ion-button class="boton boton-google" expand="block" [disabled]="entrando()" (click)="entrar()">
+        @if (entrando()) {
+          <ion-spinner name="crescent" slot="start"></ion-spinner>
+          Entrando…
+        } @else {
+          <span class="g" slot="start" aria-hidden="true">G</span>
+          Continuar con Google
+        }
+      </ion-button>
+      <p class="nota">Solo para cuentas de administrador.</p>
+    }
+
+    @if (error(); as e) {
+      <p class="error" role="alert">{{ e }}</p>
+    }
+  </main>
+</ion-content>

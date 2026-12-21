@@ -2,10 +2,11 @@
   <ion-split-pane
     contentId="main-content"
     when="lg"
+    [disabled]="!auth.esAdmin()"
     [class.rail-plegado]="plegado()"
     (ionSplitPaneVisible)="escritorio.set($event.detail.visible)">
     <!-- En escritorio es una barra fija que se pliega a solo iconos; en el móvil, un cajón con textos. -->
-    <ion-menu contentId="main-content" type="overlay" [class.plegado]="compacto()">
+    <ion-menu contentId="main-content" type="overlay" [class.plegado]="compacto()" [disabled]="!auth.esAdmin()">
       <ion-content>
         <div class="menu-layout">
           <div class="brand" [attr.title]="compacto() ? 'SoliciViajeMoto Admin' : null">
@@ -37,6 +38,28 @@
               }
             </ion-list>
           </nav>
+
+          @if (auth.usuario(); as u) {
+            <div class="cuenta" [attr.title]="compacto() ? u.nombre + ' · ' + u.email : null">
+              <div class="avatar" aria-hidden="true">
+                @if (u.fotoUrl) {
+                  <img [src]="u.fotoUrl" alt="" referrerpolicy="no-referrer" />
+                } @else {
+                  {{ iniciales() }}
+                }
+              </div>
+              <div class="cuenta-texto">
+                <div class="cuenta-nombre">{{ u.nombre }}</div>
+                <div class="cuenta-correo">{{ u.email }}</div>
+              </div>
+            </div>
+            <ion-menu-toggle auto-hide="false">
+              <button type="button" class="rail-toggle salir" (click)="salir()" aria-label="Salir" title="Salir">
+                <ion-icon aria-hidden="true" name="log-out-outline"></ion-icon>
+                <span class="rail-toggle-texto">Salir</span>
+              </button>
+            </ion-menu-toggle>
+          }
 
           @if (escritorio()) {
             <button
