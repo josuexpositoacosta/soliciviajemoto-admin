@@ -1,0 +1,47 @@
+# --- Secretos: NUNCA al repositorio (es público) ---
+.env
+.env.*
+!.env.example
+src/environments/environment.local.ts
+*.jks
+*.keystore
+key.properties
+android/key.properties
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+*.pem
+*.p12
+
+# --- Node / Angular / Ionic ---
+node_modules/
+dist/
+www/
+.angular/
+.sass-cache/
+coverage/
+npm-debug.log*
+yarn-error.log*
+*.tsbuildinfo
+
+# --- Capacitor / Android ---
+android/.gradle/
+android/local.properties
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+*.apk
+*.aab
+
+# --- iOS ---
+ios/App/Pods/
+ios/App/App/public/
+**/xcuserdata/
+
+# --- Editores y sistema ---
+.idea/
+.vscode/
+.DS_Store
+*.log
+graphify-out/
