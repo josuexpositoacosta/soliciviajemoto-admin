@@ -1,0 +1,76 @@
+/*
+ * Estilos globales de SoliciViajeMoto Admin
+ * Docs: https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* CSS base de Ionic */
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Utilidades de Ionic */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Modo oscuro según el sistema (los colores propios están en theme/variables.scss) */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+/* ---------- Piezas comunes de página (adaptables: móvil 360 px, tablet 768 px, escritorio) ---------- */
+
+/* Contenedor de página: ancho máximo cómodo y márgenes que crecen con la pantalla. */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+@media (min-width: 768px) {
+  .page-container {
+    padding: 24px 32px;
+  }
+}
+
+/* Cabecera de página en escritorio (en móvil el título va en la barra superior). */
+.cabecera {
+  margin-bottom: 20px;
+}
+
+.cabecera h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.cabecera p {
+  margin: 0;
+  color: var(--ion-color-medium);
+}
+
+/* Tarjeta simple. */
+.tarjeta {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  background: var(--ion-card-background, var(--ion-background-color));
+}
+
+/* Rejilla de tarjetas que se reparte sola según el ancho. */
+.rejilla {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SoliciViajeMoto Admin</string>
+    <string name="title_activity_main">SoliciViajeMoto Admin</string>
+    <string name="package_name">com.josuexpositoacosta.soliciviajemoto.admin</string>
+    <string name="custom_url_scheme">com.josuexpositoacosta.soliciviajemoto.admin</string>
+</resources>

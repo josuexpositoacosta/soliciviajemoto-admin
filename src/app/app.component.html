@@ -1,0 +1,60 @@
+<ion-app>
+  <ion-split-pane
+    contentId="main-content"
+    when="lg"
+    [class.rail-plegado]="plegado()"
+    (ionSplitPaneVisible)="escritorio.set($event.detail.visible)">
+    <!-- En escritorio es una barra fija que se pliega a solo iconos; en el móvil, un cajón con textos. -->
+    <ion-menu contentId="main-content" type="overlay" [class.plegado]="compacto()">
+      <ion-content>
+        <div class="menu-layout">
+          <div class="brand" [attr.title]="compacto() ? 'SoliciViajeMoto Admin' : null">
+            <div class="brand-logo" aria-hidden="true">
+              <img src="assets/icon/favicon.svg" alt="" />
+            </div>
+            <div class="brand-texto">
+              <div class="brand-name">SoliciViajeMoto</div>
+              <div class="brand-tagline">Administración</div>
+            </div>
+          </div>
+
+          <nav class="menu-list" aria-label="Menú principal">
+            <ion-list lines="none">
+              @for (p of pantallas; track p.ruta) {
+                <ion-menu-toggle auto-hide="false">
+                  <ion-item
+                    routerDirection="root"
+                    [routerLink]="'/' + p.ruta"
+                    routerLinkActive="selected"
+                    [attr.title]="compacto() ? p.titulo : null"
+                    [attr.aria-label]="p.titulo"
+                    detail="false"
+                    button>
+                    <ion-icon aria-hidden="true" slot="start" [name]="p.icono + '-outline'"></ion-icon>
+                    <ion-label>{{ p.titulo }}</ion-label>
+                  </ion-item>
+                </ion-menu-toggle>
+              }
+            </ion-list>
+          </nav>
+
+          @if (escritorio()) {
+            <button
+              type="button"
+              class="rail-toggle"
+              (click)="alternarPlegado()"
+              [attr.aria-label]="plegado() ? 'Mostrar el menú con textos' : 'Plegar el menú'"
+              [attr.title]="plegado() ? 'Mostrar el menú con textos' : 'Plegar el menú'">
+              <ion-icon aria-hidden="true" [name]="plegado() ? 'chevron-forward' : 'chevron-back'"></ion-icon>
+              <span class="rail-toggle-texto">Plegar menú</span>
+            </button>
+          }
+        </div>
+      </ion-content>
+    </ion-menu>
+
+    <div class="contenido-principal" id="main-content">
+      <ion-router-outlet></ion-router-outlet>
+    </div>
+  </ion-split-pane>
+</ion-app>

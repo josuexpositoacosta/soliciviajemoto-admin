@@ -1,0 +1,7 @@
+{
+  "name": "soliciviajemoto-admin",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

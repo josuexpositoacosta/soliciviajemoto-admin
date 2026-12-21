@@ -1,0 +1,26 @@
+@let p = pantalla();
+<ion-header class="ion-hide-lg-up">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ p?.titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-container">
+    <header class="cabecera ion-hide-lg-down">
+      <h1>{{ p?.titulo }}</h1>
+    </header>
+
+    <div class="tarjeta en-preparacion">
+      <ion-icon name="construct-outline" color="primary" aria-hidden="true"></ion-icon>
+      <h2>En preparación</h2>
+      <p>{{ p?.descripcion }}</p>
+      <ion-text color="medium">
+        <small>Llega con la tarea {{ p?.tarea }}.</small>
+      </ion-text>
+    </div>
+  </div>
+</ion-content>

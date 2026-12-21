@@ -1,0 +1,175 @@
+/* Menú lateral oscuro. En escritorio se pliega a una franja de iconos (--app-rail);
+   en el móvil es un cajón con textos que se abre con el botón ☰ de cada página. */
+
+ion-split-pane {
+  --side-width: var(--app-rail-abierto);
+  --side-min-width: var(--app-rail-abierto);
+  --side-max-width: var(--app-rail-abierto);
+  --border: 0;
+}
+
+ion-split-pane.rail-plegado {
+  --side-width: var(--app-rail);
+  --side-min-width: var(--app-rail);
+  --side-max-width: var(--app-rail);
+}
+
+ion-menu {
+  --width: 280px;
+}
+
+ion-menu ion-content {
+  --background: var(--app-ink);
+  --color: #fff;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --padding-top: 20px;
+  --padding-bottom: 16px;
+}
+
+.menu-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* ---------- Marca ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px 24px;
+}
+
+.brand-logo {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.brand-logo img {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-texto {
+  min-width: 0;
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.brand-tagline {
+  font-size: 0.75rem;
+  color: var(--ion-color-primary-tint);
+}
+
+/* ---------- Navegación ---------- */
+.menu-list {
+  flex: 1;
+}
+
+.menu-list ion-list {
+  background: transparent;
+  padding: 0;
+}
+
+.menu-list ion-item {
+  --background: transparent;
+  --background-hover: var(--app-ink-hover);
+  --background-hover-opacity: 1;
+  --color: var(--app-ink-text);
+  --border-radius: var(--app-radius-sm);
+  --padding-start: 12px;
+  --inner-padding-end: 8px;
+  --min-height: 44px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.menu-list ion-item ion-icon {
+  color: inherit;
+  font-size: 20px;
+  margin-inline-end: 14px;
+}
+
+.menu-list ion-item.selected {
+  --background: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+  font-weight: 600;
+}
+
+/* ---------- Contenido ---------- */
+.contenido-principal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* Ocupa todo el ancho también cuando el menú lateral está oculto (móvil): Ionic solo lo estira con
+     .split-pane-visible y sin esto la app se queda en blanco (mismo fallo que SEGUIMORBI v1.10.0). */
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+}
+
+.contenido-principal ion-router-outlet {
+  position: relative;
+  flex: 1;
+  contain: layout size style;
+}
+
+/* ---------- Plegar / desplegar (solo escritorio) ---------- */
+.rail-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-ink-text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.rail-toggle:hover {
+  background: var(--app-ink-hover);
+}
+
+.rail-toggle ion-icon {
+  font-size: 20px;
+}
+
+/* Menú plegado: solo iconos centrados. */
+ion-menu.plegado {
+  .brand-texto,
+  ion-label,
+  .rail-toggle-texto {
+    display: none;
+  }
+
+  .brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  ion-item {
+    --padding-start: 0;
+    --inner-padding-end: 0;
+  }
+
+  ion-item ion-icon {
+    margin: 0 auto;
+  }
+
+  .rail-toggle {
+    justify-content: center;
+    padding: 0;
+  }
+}
