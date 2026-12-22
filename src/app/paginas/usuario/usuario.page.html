@@ -1,0 +1,89 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/usuarios" text="" aria-label="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ficha de usuario</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-container">
+    @if (ficha(); as u) {
+      <h1>{{ u.nombre }}</h1>
+
+      <section class="tarjeta" aria-labelledby="t-licencia">
+        <h2 id="t-licencia">Licencia</h2>
+        @if (u.licencia; as l) {
+          <app-licencia-panel [licencia]="l" [nombre]="u.nombre" />
+        } @else {
+          <p>Aún no tiene: recibirá la prueba de 30 días la primera vez que abra la app.</p>
+        }
+      </section>
+
+      <section class="tarjeta" aria-labelledby="t-datos">
+        <h2 id="t-datos">Datos</h2>
+        <dl class="datos">
+          <div><dt>Tipo</dt><dd>{{ roles[u.rol] }}{{ u.registro_completo ? '' : ' (registro sin terminar)' }}</dd></div>
+          <div>
+            <dt>Teléfono</dt>
+            <dd>
+              @if (u.telefono) {
+                <a class="enlace" [href]="'tel:' + u.telefono.replaceAll(' ', '')">{{ u.telefono }}</a>
+                @if (u.rol === 'conductor') {
+                  <small>{{ u.telefono_visible ? 'Visible para sus clientes' : 'Oculto para sus clientes' }}</small>
+                }
+              } @else {
+                Sin teléfono
+              }
+            </dd>
+          </div>
+          <div><dt>Correo</dt><dd>{{ u.email ?? '—' }}</dd></div>
+          <div><dt>Ciudad</dt><dd>{{ u.ciudad ?? '—' }}</dd></div>
+          <div><dt>Alta</dt><dd>{{ dia(u.creado_en) }}</dd></div>
+          <div><dt>Última ubicación</dt><dd>{{ diaHora(u.ubicacion_en) }}</dd></div>
+          @if (u.rol === 'conductor') {
+            <div><dt>Disponible</dt><dd>{{ u.disponible ? 'Sí' : 'No' }}</dd></div>
+          }
+        </dl>
+      </section>
+
+      @if (u.vehiculo || u.rol === 'conductor') {
+        <section class="tarjeta" aria-labelledby="t-vehiculo">
+          <h2 id="t-vehiculo">Vehículo</h2>
+          @if (u.vehiculo; as v) {
+            <dl class="datos">
+              <div><dt>Tipo</dt><dd>{{ transportes[v.tipo] }}</dd></div>
+              <div><dt>Marca</dt><dd>{{ v.marca ?? '—' }}</dd></div>
+              <div><dt>Chapa</dt><dd>{{ v.chapa ?? 'Sin chapa' }}</dd></div>
+              <div><dt>Color</dt><dd>{{ v.color ?? '—' }}</dd></div>
+              <div><dt>Plazas</dt><dd>{{ v.plazas ?? '—' }}</dd></div>
+            </dl>
+          } @else {
+            <p>Todavía no ha registrado su vehículo.</p>
+          }
+        </section>
+      }
+
+      <section class="tarjeta" aria-labelledby="t-dispositivos">
+        <h2 id="t-dispositivos">Teléfonos desde los que entra</h2>
+        @for (d of u.dispositivos; track d.id) {
+          <div class="dispositivo">
+            <strong>{{ d.modelo ?? 'Modelo desconocido' }}</strong>
+            @if (d.id === u.licencia?.dispositivo_id) {
+              <span class="insignia" data-estado="activa">Con la licencia</span>
+            }
+            <small>
+              Último acceso: {{ diaHora(d.ultimo_acceso) }} · Primer acceso: {{ dia(d.primer_acceso) }} ·
+              Versión {{ d.version_app ?? 'desconocida' }}
+            </small>
+          </div>
+        } @empty {
+          <p>Todavía no ha abierto la app.</p>
+        }
+      </section>
+    } @else {
+      <app-estado-lista [cargando]="cargando()" [error]="error()" (reintentar)="cargar()" />
+    }
+  </div>
+</ion-content>

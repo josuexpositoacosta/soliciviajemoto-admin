@@ -22,6 +22,21 @@ export const routes: Routes = [
     loadComponent: () => import('./paginas/resumen/resumen.page').then(m => m.ResumenPage),
     canActivate: [soloAdmin],
   },
+  {
+    path: 'usuarios',
+    loadComponent: () => import('./paginas/usuarios/usuarios.page').then(m => m.UsuariosPage),
+    canActivate: [soloAdmin],
+  },
+  {
+    path: 'usuarios/:id',
+    loadComponent: () => import('./paginas/usuario/usuario.page').then(m => m.UsuarioPage),
+    canActivate: [soloAdmin],
+  },
+  {
+    path: 'licencias',
+    loadComponent: () => import('./paginas/licencias/licencias.page').then(m => m.LicenciasPage),
+    canActivate: [soloAdmin],
+  },
   ...rutasEnPreparacion,
   { path: '**', redirectTo: 'resumen' },
 ];

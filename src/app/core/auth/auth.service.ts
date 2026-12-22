@@ -1,8 +1,9 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { SocialLogin } from '@capgo/capacitor-social-login';
-import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
+import type { Session } from '@supabase/supabase-js';
 import { environment } from '../../../environments/environment';
+import { SUPABASE } from '../supabase/supabase';
 
 /** Persona con sesión iniciada en la app Admin. */
 export interface UsuarioAdmin {
@@ -33,7 +34,7 @@ export class AuthService {
   /** Se resuelve cuando ya se sabe si había una sesión guardada (los guardianes de ruta lo esperan). */
   readonly listo: Promise<void>;
 
-  private readonly supabase: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseAnonKey);
+  private readonly supabase = inject(SUPABASE);
   private googleIniciado?: Promise<void>;
 
   constructor() {

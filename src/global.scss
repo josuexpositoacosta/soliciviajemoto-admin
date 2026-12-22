@@ -77,3 +77,181 @@ h1, h2, h3 {
   gap: 16px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
 }
+
+/* ---------- Listas con filtros y fichas (usuarios, licencias) ---------- */
+
+/* Filtros: se reparten en columnas y bajan de línea cuando no caben (360 px, letra grande). */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filtros .campo {
+  flex: 1 1 140px;
+}
+
+.filtros .campo.ancho {
+  flex-basis: 100%;
+}
+
+@media (min-width: 768px) {
+  .filtros .campo.ancho {
+    flex-basis: 280px;
+  }
+}
+
+/* Etiqueta encima y control nativo debajo, cómodo para el dedo. */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.campo > span {
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--ion-color-medium);
+  border-radius: var(--app-radius-control);
+  background: var(--ion-card-background);
+  color: var(--ion-text-color);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.campo :is(input, select, textarea):focus-visible,
+.fila:focus-visible {
+  outline: 3px solid var(--ion-color-primary);
+  outline-offset: 1px;
+}
+
+/* Botones de acción: 48 px de alto como mínimo y el texto puede partirse. */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.boton-accion {
+  --border-radius: var(--app-radius-control);
+  min-height: 48px;
+  margin: 0;
+  font-weight: 700;
+  text-transform: none;
+  white-space: normal;
+}
+
+/* El amarillo sobre blanco no se lee: el texto de los botones sin relleno va en el color normal. */
+.boton-accion:is([fill="outline"], [fill="clear"]):not([color="danger"]),
+.boton-accion:is(.button-outline, .button-clear):not(.ion-color-danger) {
+  --color: var(--ion-text-color);
+}
+
+.lista {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Fila que se toca entera (enlace o botón). */
+.fila {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  width: 100%;
+  min-height: 56px;
+  color: var(--ion-text-color);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.fila-texto {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fila-texto small {
+  display: block;
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
+
+/* Estado con texto en color normal (contraste asegurado) y un punto de color de apoyo. */
+.insignia {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.insignia::before {
+  content: "";
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ion-color-medium);
+}
+
+.insignia[data-estado="activa"]::before {
+  background: var(--ion-color-success);
+}
+
+.insignia[data-estado="caducada"]::before {
+  background: var(--ion-color-primary);
+}
+
+.insignia[data-estado="desactivada"]::before {
+  background: var(--ion-color-danger);
+}
+
+/* Pares nombre–valor de las fichas. */
+.datos {
+  display: grid;
+  gap: 12px 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  margin: 0 0 16px;
+}
+
+.datos dt {
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
+
+.datos dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.estado-lista {
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.estado-lista ion-spinner {
+  vertical-align: middle;
+}

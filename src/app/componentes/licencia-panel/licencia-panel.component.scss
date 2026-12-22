@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+.paso {
+  margin-top: 12px;
+  padding: 16px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+
+  h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+
+  .campo {
+    margin: 12px 0;
+  }
+}
+
+.aviso-panel {
+  margin: 12px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.aviso-panel.hecho {
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid var(--ion-color-success);
+}
+
+.aviso-panel.error {
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid var(--ion-color-danger);
+}

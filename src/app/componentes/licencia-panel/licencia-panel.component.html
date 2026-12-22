@@ -1,0 +1,128 @@
+@let l = licencia();
+<dl class="datos">
+  <div><dt>Estado</dt><dd><app-licencia-insignia [licencia]="l" /></dd></div>
+  <div><dt>Tipo</dt><dd>{{ tipos[l.tipo] }}</dd></div>
+  <div><dt>Desde</dt><dd>{{ dia(l.desde) }}</dd></div>
+  <div><dt>Hasta</dt><dd>{{ dia(l.hasta) }}</dd></div>
+  <div>
+    <dt>Teléfono</dt>
+    <dd>
+      @if (l.dispositivo_id) {
+        {{ l.modelo ?? 'Modelo desconocido' }}
+      } @else {
+        Ninguno: se atará al siguiente desde el que entre
+      }
+    </dd>
+  </div>
+  @if (l.motivo_desactivacion && estado() === 'desactivada') {
+    <div><dt>Motivo</dt><dd>{{ l.motivo_desactivacion }}</dd></div>
+  }
+</dl>
+
+@if (accion() === null) {
+  <div class="acciones">
+    @if (estado() === 'activa') {
+      <ion-button class="boton-accion" (click)="abrir('alargar')">Alargar</ion-button>
+    } @else {
+      <ion-button class="boton-accion" (click)="abrir('activar')">Activar</ion-button>
+    }
+    @if (l.dispositivo_id) {
+      <ion-button class="boton-accion" fill="outline" (click)="abrir('soltar')">Cambiar de teléfono</ion-button>
+    }
+    @if (estado() !== 'desactivada') {
+      <ion-button class="boton-accion" fill="outline" color="danger" (click)="abrir('desactivar')">Desactivar</ion-button>
+    }
+  </div>
+} @else {
+  <section class="paso" aria-label="Confirmar el cambio">
+    @switch (accion()) {
+      @case ('activar') {
+        <h3>Activar la licencia de {{ nombre() }}</h3>
+        @if (vencida()) {
+          <p>La fecha anterior ({{ dia(l.hasta) }}) ya pasó: elige una nueva.</p>
+        }
+        <label class="campo">
+          <span>Activa hasta el día</span>
+          <input type="date" [min]="hoy()" [value]="fecha()" (input)="fecha.set(valor($event))" />
+        </label>
+      }
+      @case ('alargar') {
+        <h3>Alargar la licencia de {{ nombre() }}</h3>
+        <div class="acciones" role="group" aria-label="Días que se suman">
+          @for (n of atajos; track n) {
+            <ion-button
+              class="boton-accion"
+              [fill]="dias() === n ? 'solid' : 'outline'"
+              [attr.aria-pressed]="dias() === n"
+              (click)="dias.set(n)">
+              {{ n }} días
+            </ion-button>
+          }
+        </div>
+        <label class="campo">
+          <span>Días que se suman</span>
+          <input
+            type="number" inputmode="numeric" min="1" [max]="diasMax"
+            [value]="dias()" (input)="dias.set(+valor($event))" />
+        </label>
+        @if (nuevaFecha(); as f) {
+          <p>Terminará el <strong>{{ f }}</strong> (ahora, el {{ dia(l.hasta) }}).</p>
+        }
+      }
+      @case ('desactivar') {
+        <h3>¿Desactivar la licencia de {{ nombre() }}?</h3>
+        <p>No podrá pedir ni ofrecer viajes hasta que la actives otra vez. Verá este motivo en su app.</p>
+        <label class="campo">
+          <span>Motivo</span>
+          <textarea rows="3" [maxLength]="motivoMax" [value]="motivo()" (input)="motivo.set(valor($event))"></textarea>
+        </label>
+      }
+      @case ('soltar') {
+        <h3>¿Cambiar de teléfono a {{ nombre() }}?</h3>
+        <p>
+          La licencia se suelta de {{ l.modelo ?? 'su teléfono actual' }} y se ata al siguiente desde el que entre.
+          Que abra primero la app en el teléfono nuevo: si la abre en el viejo, se volverá a atar a ese.
+        </p>
+      }
+    }
+
+    <div class="acciones">
+      @switch (accion()) {
+        @case ('activar') {
+          <ion-button class="boton-accion confirmar" [disabled]="guardando()" (click)="activar()">Activar</ion-button>
+        }
+        @case ('alargar') {
+          <ion-button class="boton-accion confirmar" [disabled]="guardando()" (click)="alargar()">Alargar</ion-button>
+        }
+        @case ('desactivar') {
+          <ion-button class="boton-accion confirmar" color="danger" [disabled]="guardando()" (click)="desactivar()">
+            Sí, desactivar
+          </ion-button>
+        }
+        @case ('soltar') {
+          <ion-button class="boton-accion confirmar" color="danger" [disabled]="guardando()" (click)="soltar()">
+            Sí, soltar el teléfono
+          </ion-button>
+        }
+      }
+      <ion-button class="boton-accion" fill="clear" [disabled]="guardando()" (click)="cerrar()">Cancelar</ion-button>
+    </div>
+  </section>
+}
+
+@if (guardando()) {
+  <p class="aviso-panel" role="status">Guardando…</p>
+}
+@if (hecho(); as h) {
+  <p class="aviso-panel hecho" role="status">{{ h }}</p>
+}
+@if (error(); as e) {
+  <div role="alert">
+    <p class="aviso-panel error">{{ e }}</p>
+    @if (fallo()) {
+      <ion-button class="boton-accion releer" fill="outline" [disabled]="guardando()" (click)="releer()">
+        Volver a leer
+      </ion-button>
+    }
+  </div>
+}

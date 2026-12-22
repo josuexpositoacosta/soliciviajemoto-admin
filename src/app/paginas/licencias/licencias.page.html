@@ -1,0 +1,85 @@
+<ion-header class="ion-hide-lg-up">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Licencias</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-container">
+    <header class="cabecera ion-hide-lg-down">
+      <h1>Licencias</h1>
+      <p>Una por usuario y teléfono. Primero las que antes terminan.</p>
+    </header>
+
+    <form class="filtros" role="search" (submit)="$event.preventDefault()">
+      <label class="campo ancho">
+        <span>Buscar por nombre, correo o teléfono</span>
+        <input
+          type="search" name="texto" autocomplete="off" enterkeyhint="search"
+          [value]="filtros().texto" (input)="escribir($event)" />
+      </label>
+      <label class="campo">
+        <span>Estado</span>
+        <select name="estado" (change)="elegir('estado', $event)">
+          <option value="">Todos</option>
+          <option value="activa">Activa</option>
+          <option value="por_caducar">Por caducar (7 días)</option>
+          <option value="caducada">Caducada</option>
+          <option value="desactivada">Desactivada</option>
+        </select>
+      </label>
+      <label class="campo">
+        <span>Tipo</span>
+        <select name="tipo" (change)="elegir('tipo', $event)">
+          <option value="">Todos</option>
+          <option value="prueba">Prueba</option>
+          <option value="suscripcion">Suscripción</option>
+        </select>
+      </label>
+    </form>
+
+    <ul class="lista" aria-label="Licencias">
+      @for (f of lista.filas(); track f.id) {
+        <li>
+          <button
+            type="button" class="fila tarjeta"
+            [attr.aria-expanded]="abierta() === f.id" (click)="alternar(f.id)">
+            <span class="fila-texto">
+              <strong>{{ f.nombre }}</strong>
+              <small>{{ detalle(f) }}</small>
+            </span>
+            <app-licencia-insignia [licencia]="f.licencia" />
+          </button>
+          @if (abierta() === f.id) {
+            <div class="tarjeta">
+              <app-licencia-panel [licencia]="f.licencia" [nombre]="f.nombre" />
+              <ion-button
+                class="boton-accion ion-margin-top" fill="clear"
+                [routerLink]="['/usuarios', f.licencia.usuario_id]">
+                Ver la ficha del usuario
+              </ion-button>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+
+    <app-estado-lista
+      [cargando]="lista.cargando() || lista.cargandoMas()"
+      [error]="lista.error()"
+      [vacio]="vacio()"
+      (reintentar)="lista.reintentar()" />
+
+    @if (!lista.cargando() && !lista.cargandoMas() && !lista.error()) {
+      <div class="acciones ion-padding-top">
+        @if (lista.hayMas()) {
+          <ion-button class="boton-accion ver-mas" (click)="lista.verMas()">Ver más</ion-button>
+        }
+        <ion-button class="boton-accion actualizar" fill="outline" (click)="actualizar()">Actualizar</ion-button>
+      </div>
+    }
+  </div>
+</ion-content>

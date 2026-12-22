@@ -1,0 +1,40 @@
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta {
+  margin-bottom: 16px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+  }
+}
+
+small {
+  display: block;
+  color: var(--ion-color-medium);
+}
+
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--ion-text-color);
+  font-weight: 600;
+}
+
+.dispositivo {
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+
+  & + & {
+    border-top: 1px solid var(--app-border);
+  }
+
+  .insignia {
+    margin-inline-start: 8px;
+  }
+}
