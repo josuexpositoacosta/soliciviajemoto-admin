@@ -17,7 +17,7 @@ interface Indicador {
 export class ResumenPage {
   readonly indicadores: readonly Indicador[] = [
     { titulo: 'Usuarios activos hoy', icono: 'people-outline' },
-    { titulo: 'Motoristas disponibles', icono: 'speedometer-outline' },
+    { titulo: 'Conductores disponibles', icono: 'speedometer-outline' },
     { titulo: 'Licencias de prueba', icono: 'key-outline' },
     { titulo: 'Suscripciones activas', icono: 'card-outline' },
   ];
