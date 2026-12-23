@@ -1,0 +1,48 @@
+<ion-button class="boton-accion ver-registro" fill="clear" [attr.aria-expanded]="abierto()" (click)="alternar()">
+  {{ abierto() ? 'Ocultar' : 'Ver' }} desactivaciones recientes
+</ion-button>
+
+@if (abierto()) {
+  <ul class="lista" aria-label="Desactivaciones recientes">
+    @for (b of bajas(); track b.id) {
+      <li class="tarjeta">
+        <strong>{{ diaHora(b.creada_en) }} · {{ cuantas(b) === 1 ? '1 licencia' : cuantas(b) + ' licencias' }}</strong>
+        <p class="detalle-baja">«{{ b.motivo }}» · {{ b.admin_correo ?? 'administrador' }}</p>
+        @if (confirmando() === b.id) {
+          <p>¿Reactivar {{ pendientes(b) === 1 ? '1 licencia' : pendientes(b) + ' licencias' }}? Quedan como estaban antes.</p>
+          @if (errorDeshacer(); as e) {
+            <p class="error-lote" role="alert">{{ e }}</p>
+          }
+          <div class="acciones">
+            <ion-button class="boton-accion confirmar" [disabled]="guardando()" (click)="deshacer(b.id)">
+              Sí, reactivar
+            </ion-button>
+            <ion-button class="boton-accion" fill="clear" [disabled]="guardando()" (click)="confirmando.set(null)">
+              Cancelar
+            </ion-button>
+          </div>
+        } @else if (pendientes(b)) {
+          <ion-button class="boton-accion deshacer" fill="outline" (click)="preguntar(b.id)">Deshacer</ion-button>
+        } @else if (cuantas(b)) {
+          <p>Deshecha.</p>
+        }
+        @if (hecho(); as h) {
+          @if (h.id === b.id) {
+            <ul class="nombres" role="status" aria-label="Resultado por persona">
+              @for (r of h.filas; track r.id) {
+                <li [attr.data-resultado]="r.resultado">
+                  <strong>{{ r.nombre ?? 'Cuenta borrada' }}</strong><small>{{ textos[r.resultado] }}</small>
+                </li>
+              }
+            </ul>
+          }
+        }
+      </li>
+    }
+  </ul>
+  <app-estado-lista
+    [cargando]="cargando()"
+    [error]="error()"
+    [vacio]="bajas().length ? null : 'Todavía no se ha desactivado a nadie en bloque.'"
+    (reintentar)="cargar()" />
+}

@@ -1,0 +1,125 @@
+<ion-header class="ion-hide-lg-up">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Uso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page-container">
+    <header class="cabecera ion-hide-lg-down">
+      <h1>Uso</h1>
+      <p>Quién usa la app y quién no. Nada se desactiva solo.</p>
+    </header>
+
+    @if (lote(); as l) {
+      <app-lote-baja [ids]="l.ids" [criterio]="l.criterio" (cerrar)="cerrarLote($event)" />
+    } @else {
+      <form class="filtros" role="search" (submit)="$event.preventDefault()">
+        <label class="campo">
+          <span>Última vez que la usó</span>
+          <select name="filtro" (change)="filtrar($event)">
+            <optgroup label="No la usan">
+              <option value="sin7" [selected]="filtros().filtro === 'sin7'">Sin usarla 7 días o más</option>
+              <option value="sin30" [selected]="filtros().filtro === 'sin30'">Sin usarla 30 días o más</option>
+              <option value="nunca" [selected]="filtros().filtro === 'nunca'">Nunca</option>
+            </optgroup>
+            <optgroup label="La usan">
+              <option value="hoy" [selected]="filtros().filtro === 'hoy'">Hoy</option>
+              <option value="usan7" [selected]="filtros().filtro === 'usan7'">En los últimos 7 días</option>
+              <option value="usan30" [selected]="filtros().filtro === 'usan30'">En los últimos 30 días</option>
+            </optgroup>
+            <option value="todos" [selected]="filtros().filtro === 'todos'">Todos</option>
+          </select>
+        </label>
+        <label class="campo ancho-resto">
+          <span>Buscar por nombre, correo o teléfono</span>
+          <input
+            type="search" name="texto" autocomplete="off" enterkeyhint="search"
+            [value]="filtros().texto" (input)="escribir($event)" />
+        </label>
+      </form>
+
+      <p class="ayuda">
+        @if (criterio()) {
+          Quien se registró hace menos de {{ gracia }} días no sale aquí. Marca a quién desactivar.
+        } @else {
+          Para desactivar, elige una lista de «No la usan».
+        }
+      </p>
+
+      @if (criterio() && porElegir().length && !lleno()) {
+        <ion-button class="boton-accion elegir-visibles" fill="outline" (click)="elegirVisibles()">
+          Elegir las que se ven ({{ porElegir().length }})
+        </ion-button>
+      }
+
+      <ul class="lista uso" aria-label="Usuarios">
+        @for (f of lista.filas(); track f.id) {
+          @let no = impedimento(f);
+          <li class="tarjeta fila-uso" [class.elegida]="elegidas().has(f.id)">
+            @if (criterio()) {
+              <label class="marcar">
+                <input
+                  type="checkbox"
+                  [checked]="elegidas().has(f.id)"
+                  [disabled]="!!no || (lleno() && !elegidas().has(f.id))"
+                  (change)="marcar(f.id, $event)" />
+                <span class="fila-texto">
+                  <strong>{{ f.nombre }}</strong>
+                  <small>{{ detalle(f) }}</small>
+                  @if (no) {
+                    <small class="impedimento">{{ no }}</small>
+                  }
+                </span>
+              </label>
+            } @else {
+              <span class="fila-texto">
+                <strong>{{ f.nombre }}</strong>
+                <small>{{ detalle(f) }}</small>
+              </span>
+            }
+            <span class="fila-pie">
+              <app-licencia-insignia [licencia]="licencia(f)" />
+              <a class="ficha" [routerLink]="['/usuarios', f.id]" [attr.aria-label]="'Ficha de ' + f.nombre">Ver ficha</a>
+            </span>
+          </li>
+        }
+      </ul>
+
+      <app-estado-lista
+        [cargando]="lista.cargando() || lista.cargandoMas()"
+        [error]="lista.error()"
+        [vacio]="vacio()"
+        (reintentar)="lista.reintentar()" />
+
+      @if (!lista.cargando() && !lista.cargandoMas() && !lista.error()) {
+        <div class="acciones ion-padding-top">
+          @if (lista.hayMas()) {
+            <ion-button class="boton-accion ver-mas" (click)="lista.verMas()">Ver más</ion-button>
+          }
+          <ion-button class="boton-accion actualizar" fill="outline" (click)="actualizar()">Actualizar</ion-button>
+        </div>
+      }
+
+      <app-bajas-recientes (cambio)="actualizar()" />
+
+      @if (elegidas().size) {
+        <div class="barra tarjeta">
+          <p role="status">
+            {{ elegidas().size === 1 ? '1 elegida' : elegidas().size + ' elegidas' }}
+            @if (lleno()) {
+              (máximo {{ maximo }} por vez)
+            }
+          </p>
+          <div class="acciones">
+            <ion-button class="boton-accion desactivar" color="danger" (click)="revisar()">Desactivar…</ion-button>
+            <ion-button class="boton-accion quitar" fill="clear" (click)="quitarSeleccion()">Quitar selección</ion-button>
+          </div>
+        </div>
+      }
+    }
+  </div>
+</ion-content>

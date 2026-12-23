@@ -23,6 +23,11 @@ export const routes: Routes = [
     canActivate: [soloAdmin],
   },
   {
+    path: 'uso',
+    loadComponent: () => import('./paginas/uso/uso.page').then(m => m.UsoPage),
+    canActivate: [soloAdmin],
+  },
+  {
     path: 'usuarios',
     loadComponent: () => import('./paginas/usuarios/usuarios.page').then(m => m.UsuariosPage),
     canActivate: [soloAdmin],

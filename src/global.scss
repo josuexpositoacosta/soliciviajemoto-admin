@@ -255,3 +255,71 @@ h1, h2, h3 {
 .estado-lista ion-spinner {
   vertical-align: middle;
 }
+
+/* ---------- Desactivación en bloque ---------- */
+.lote h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+.lote h2:focus {
+  outline: none;
+}
+
+.lote h3 {
+  margin: 16px 0 8px;
+  font-size: 1rem;
+}
+
+.lote .campo,
+.lote .acciones {
+  margin-top: 16px;
+}
+
+/* Personas con su dato debajo; una lista larga se recorre sin perder los botones. */
+.nombres {
+  max-height: 40vh;
+  margin: 8px 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-sm);
+  list-style: none;
+}
+
+.nombres li {
+  padding: 8px 12px;
+  overflow-wrap: anywhere;
+}
+
+.nombres li + li {
+  border-top: 1px solid var(--app-border);
+}
+
+.nombres small {
+  display: block;
+  color: var(--ion-color-medium);
+  font-size: 0.85rem;
+}
+
+.nombres li[data-resultado] {
+  border-inline-start: 4px solid var(--ion-color-medium);
+}
+
+.nombres li:is([data-resultado="desactivada"], [data-resultado="reactivada"]) {
+  border-inline-start-color: var(--ion-color-success);
+}
+
+.nombres li[data-resultado="error"] {
+  border-inline-start-color: var(--ion-color-danger);
+}
+
+.error-lote {
+  padding-inline-start: 12px;
+  border-inline-start: 4px solid var(--ion-color-danger);
+}
+
+.detalle-baja {
+  margin: 4px 0 8px;
+  overflow-wrap: anywhere;
+}

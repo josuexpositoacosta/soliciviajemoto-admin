@@ -1,0 +1,92 @@
+.filtros .ancho-resto {
+  flex: 2 1 240px;
+}
+
+.ayuda {
+  margin: 0 0 12px;
+  color: var(--ion-color-medium);
+}
+
+.elegir-visibles {
+  margin-bottom: 12px;
+}
+
+.fila-uso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.fila-uso.elegida {
+  border-color: var(--ion-color-primary);
+  box-shadow: inset 0 0 0 1px var(--ion-color-primary);
+}
+
+/* Toda la zona del nombre marca la casilla. */
+.marcar {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 48px;
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--ion-color-primary);
+  }
+
+  input:disabled {
+    cursor: not-allowed;
+  }
+
+  input:focus-visible {
+    outline: 3px solid var(--ion-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.fila-uso .fila-texto {
+  flex: 1 1 200px;
+}
+
+.impedimento {
+  font-style: italic;
+}
+
+.fila-pie {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-inline-start: auto;
+}
+
+.ficha {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ion-text-color);
+}
+
+/* Se queda a la vista mientras se recorre la lista. */
+.barra {
+  position: sticky;
+  bottom: calc(8px + var(--ion-safe-area-bottom, 0px));
+  z-index: 2;
+  margin-top: 12px;
+  padding: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+
+  p {
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+}

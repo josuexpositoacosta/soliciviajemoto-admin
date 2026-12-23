@@ -26,9 +26,9 @@ export const PANTALLAS: readonly Pantalla[] = [
     ruta: 'uso',
     titulo: 'Uso',
     icono: 'pulse',
-    descripcion: 'Quién usa la app y quién no: listas «No la usan» y «Candidatos a suscripción».',
+    descripcion: 'Quién usa la app y quién no; desactivar en bloque a quien no la usa.',
     tarea: '5.1',
-    proximamente: true,
+    proximamente: false,
   },
   {
     ruta: 'usuarios',

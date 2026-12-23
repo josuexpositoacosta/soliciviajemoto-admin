@@ -1,0 +1,134 @@
+<section class="tarjeta lote" aria-labelledby="titulo-lote">
+  @switch (paso()) {
+    @case ('cargando') {
+      <h2 #titulo id="titulo-lote" tabindex="-1">Vista previa</h2>
+      @if (!error()) {
+        <p class="estado-lista" role="status">
+          <ion-spinner name="crescent" aria-hidden="true"></ion-spinner>
+          Comprobando en el servidor…
+        </p>
+      }
+    }
+    @case ('revisar') {
+      <h2 #titulo id="titulo-lote" tabindex="-1">
+        Se {{ aptos().length === 1 ? 'desactivará 1 licencia' : 'desactivarán ' + aptos().length + ' licencias' }}
+      </h2>
+      @if (aptos().length) {
+        <ul class="nombres" aria-label="Se desactivarán">
+          @for (f of aptos(); track f.id) {
+            <li><strong>{{ f.nombre }}</strong><small>{{ ultimoUso(f.ultimo_uso) }}</small></li>
+          }
+        </ul>
+      } @else {
+        <p>Ninguna de las elegidas se puede desactivar ahora.</p>
+      }
+      @if (excluidos().length) {
+        <h3>No se tocarán ({{ excluidos().length }})</h3>
+        <ul class="nombres" aria-label="No se tocarán">
+          @for (f of excluidos(); track f.id) {
+            <li><strong>{{ f.nombre ?? 'Cuenta borrada' }}</strong><small>{{ impedimentos[f.impedimento!] }}</small></li>
+          }
+        </ul>
+      }
+      @if (aptos().length) {
+        <label class="campo">
+          <span>Motivo (lo verá cada persona en su app)</span>
+          <textarea rows="3" [maxLength]="motivoMax" [value]="motivo()" (input)="escribirMotivo($event)"></textarea>
+        </label>
+      }
+    }
+    @case ('confirmar') {
+      <h2 #titulo id="titulo-lote" tabindex="-1">
+        ¿Desactivar {{ aptos().length === 1 ? '1 licencia' : aptos().length + ' licencias' }}?
+      </h2>
+      <p>
+        No podrán pedir ni ofrecer viajes hasta que se reactiven. Verán este motivo: <strong>«{{ motivo().trim() }}»</strong>
+      </p>
+      <p>Si alguien ha abierto la app desde la vista previa, no se le desactivará. Podrás deshacerlo.</p>
+    }
+    @case ('resultado') {
+      <h2 #titulo id="titulo-lote" tabindex="-1">
+        Desactivadas: {{ desactivadas() }} de {{ resultados().length }}
+      </h2>
+      <ul class="nombres" aria-label="Resultado por persona">
+        @for (r of resultados(); track r.id) {
+          <li [attr.data-resultado]="r.resultado">
+            <strong>{{ r.nombre ?? 'Cuenta borrada' }}</strong><small>{{ textoBaja(r.resultado) }}</small>
+          </li>
+        }
+      </ul>
+    }
+    @case ('confirmar-deshacer') {
+      <h2 #titulo id="titulo-lote" tabindex="-1">
+        ¿Reactivar {{ desactivadas() === 1 ? 'la licencia desactivada' : 'las ' + desactivadas() + ' desactivadas' }}?
+      </h2>
+      <p>Cada licencia queda como estaba antes. Las que se hayan cambiado después no se tocan.</p>
+    }
+    @case ('deshecho') {
+      <h2 #titulo id="titulo-lote" tabindex="-1">Reactivadas: {{ reactivadas() }} de {{ deshechos().length }}</h2>
+      <ul class="nombres" aria-label="Resultado por persona">
+        @for (r of deshechos(); track r.id) {
+          <li [attr.data-resultado]="r.resultado">
+            <strong>{{ r.nombre ?? 'Cuenta borrada' }}</strong><small>{{ textosDeshacer[r.resultado] }}</small>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  @if (guardando()) {
+    <p role="status">Guardando…</p>
+  }
+  @if (error(); as e) {
+    <p class="error-lote" role="alert">{{ e }}</p>
+  }
+
+  <div class="acciones">
+    @switch (paso()) {
+      @case ('cargando') {
+        @if (error()) {
+          <ion-button class="boton-accion reintentar" (click)="ver()">Reintentar</ion-button>
+        }
+        <ion-button class="boton-accion cancelar" fill="clear" (click)="salir()">Cancelar</ion-button>
+      }
+      @case ('revisar') {
+        @if (aptos().length) {
+          <ion-button class="boton-accion continuar" (click)="continuar()">Continuar</ion-button>
+        }
+        <ion-button class="boton-accion cancelar" fill="clear" (click)="salir()">Cancelar</ion-button>
+      }
+      @case ('confirmar') {
+        <ion-button class="boton-accion confirmar" color="danger" [disabled]="guardando()" (click)="desactivar()">
+          Sí, desactivar {{ aptos().length }}
+        </ion-button>
+        <ion-button class="boton-accion atras" fill="clear" [disabled]="guardando()" (click)="volver('revisar')">
+          Atrás
+        </ion-button>
+        @if (error()) {
+          <ion-button class="boton-accion cancelar" fill="clear" [disabled]="guardando()" (click)="salir()">
+            Salir
+          </ion-button>
+        }
+      }
+      @case ('resultado') {
+        <ion-button class="boton-accion cerrar" (click)="salir()">Volver a la lista</ion-button>
+        @if (desactivadas()) {
+          <ion-button class="boton-accion deshacer" fill="outline" (click)="volver('confirmar-deshacer')">
+            Deshacer
+          </ion-button>
+        }
+      }
+      @case ('confirmar-deshacer') {
+        <ion-button class="boton-accion confirmar" [disabled]="guardando()" (click)="deshacer()">
+          Sí, reactivar
+        </ion-button>
+        <ion-button class="boton-accion atras" fill="clear" [disabled]="guardando()" (click)="volver('resultado')">
+          Atrás
+        </ion-button>
+      }
+      @case ('deshecho') {
+        <ion-button class="boton-accion cerrar" (click)="salir()">Volver a la lista</ion-button>
+      }
+    }
+  </div>
+</section>

@@ -58,6 +58,7 @@ export function traducirError(error: { message: string; code?: string }): ErrorS
     case '42P01':
     case '42703':
     case 'PGRST200':
+    case 'PGRST202':
     case 'PGRST204':
     case 'PGRST205':
       return new ErrorServidor('El servidor aún no tiene estos datos: falta actualizar la base de datos.');
